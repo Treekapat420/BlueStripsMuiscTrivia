@@ -370,6 +370,8 @@ async def main():
     # fire up weekly scheduler
     schedule_jobs(bot)
 
+    await bot.delete_webhook(drop_pending_updates=True)
+    
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
